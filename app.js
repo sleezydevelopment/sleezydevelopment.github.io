@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Sleezy Development. All Rights Reserved. Unauthorized copying or redistribution prohibited. */
 /* sleezy-docs/assets/app.js */
 (() => {
   'use strict';
@@ -598,11 +599,15 @@
 
     els.searchResults.innerHTML = currentMatches.map((m, i) => {
       const route = m.type === 'guide' ? `/${m.slug}` : m.route;
-      const title = m.type === 'script' ? `${m.name} (${m.resource})` : m.title;
+      const title = m.type === 'script' ? m.name : m.title;
+      const resChip = m.type === 'script' ? `<span class="search-result-res">${escapeHtml(m.resource)}</span>` : '';
       return `
         <a href="#${route}" class="search-result-item${i === 0 ? ' selected' : ''}" data-search-idx="${i}" role="option" aria-selected="${i === 0 ? 'true' : 'false'}">
           <div class="search-result-top">
-            <span class="search-result-title">${escapeHtml(title)}</span>
+            <span class="search-result-heading">
+              <span class="search-result-title">${escapeHtml(title)}</span>
+              ${resChip}
+            </span>
             <span class="search-result-cat">${escapeHtml(m.category)}</span>
           </div>
           <span class="search-result-desc">${escapeHtml(m.summary)}</span>
